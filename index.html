@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="manifest.json">
+    <title>Ma calculatrice</title>
+    <style>
+      body { background: black; color: white; font-family: sans-serif; margin: 0; height: 100vh; display: flex; flex-direction: column;}
+      #ecran { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; font-size: 60px; padding: 20px; }
+      .ligne { display: flex;}
+      button { flex: 1; height: 80px; font-size: 28px; border-radius: 50px; margin: 5px; border: none; background: #333; color: white; }
+      .orange { background: orange; }
+      .gris { background: #a5a5a5; color: black; }     
+    </style>
+  </head>
+  <body>
+    <div id="ecran">0</div>
+    <div class="ligne">
+      <button class="gris" onclick="effacer()">C</button>
+      <button class="gris" onclick="ajouter('/')">/</button>
+      <button class="gris" onclick="ajouter('*')">×</button>
+      <button class="orange" onclick="ajouter('-')">-</button>
+    </div>
+    <div class="ligne">
+      <button onclick="ajouter('7')">7</button>
+      <button onclick="ajouter('8')">8</button>
+      <button onclick="ajouter('9')">9</button>
+      <button class="orange" onclick="ajouter('+')">+</button>
+    </div>
+    <div class="ligne">
+      <button onclick="ajouter('4')">4</button>
+      <button onclick="ajouter('5')">5</button>
+      <button onclick="ajouter('6')">6</button>
+      <button class="orange" onclick="calculer()">=</button>
+    </div>
+    <div class="ligne">
+      <button onclick="ajouter('1')">1</button>
+      <button onclick="ajouter('2')">2</button>
+      <button onclick="ajouter('3')">3</button>
+      <button onclick="ajouter('0')">0</button>
+    </div>
+    <script>
+      let ecran = document.getElementById("ecran");
+      function ajouter(val) {
+  if (ecran.textContent === "0" || ecran.textContent === "Erreur") {
+    ecran.textContent = val;
+  } else {
+    ecran.textContent += val;
+  }
+}
+      function effacer()  { ecran.textContent = "0"; }
+      function calculer() {
+  try {
+    let expr = ecran.textContent;
+
+    // Sécurité 1 : Si on voit "/0" dans le texte, c'est une erreur direct
+    if (expr.includes("/0")) {
+      ecran.textContent = "Erreur";
+      return;
+    }
+
+    let resultat = eval(expr);
+
+    // Sécurité 2 : Si le résultat est infini
+    if (resultat === Infinity || resultat === -Infinity || isNaN(resultat)) {
+      ecran.textContent = "Erreur";
+    } else {
+      ecran.textContent = resultat;
+    }
+  } catch(e) {
+    ecran.textContent = "Erreur";
+  }
+
+}
+    </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+    </script>
+  </body>
+</html>
